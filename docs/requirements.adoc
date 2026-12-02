@@ -15,10 +15,6 @@ ifdef::combined[]
 :target-architecture:
 endif::[]
 
-ifndef::combined[]
-link:../{home-link}[К началу комплекта]
-endif::[]
-
 == Требования
 
 [cols="1,4,3",options="header"]
