@@ -1,0 +1,28 @@
+name: Build DOCX documentation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-docx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Asciidoctor and Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y asciidoctor pandoc
+      - name: Build DOCX
+        run: |
+          mkdir -p build
+          asciidoctor --failure-level WARN -b docbook5 -o build/document.xml index.adoc
+          pandoc --from=docbook --to=docx --toc --resource-path=. build/document.xml -o build/t22-testing-laboratory.docx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t22-testing-laboratory-docx
+          path: build/t22-testing-laboratory.docx
+          if-no-files-found: error
