@@ -13,10 +13,6 @@ ifdef::combined[]
 :target-requirements:
 endif::[]
 
-ifndef::combined[]
-link:../{home-link}[К началу комплекта]
-endif::[]
-
 == Что проверено
 
 . Ссылки на страницы, разделы и картинки ведут к нужным файлам.
