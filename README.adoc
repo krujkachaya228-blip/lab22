@@ -17,7 +17,7 @@ models/               Диаграмма и макеты
 build/                Результаты сборки, не добавляются в Git
 ----
 
-Начните с link:docs/requirements{doc-ext}[требований], затем откройте link:docs/architecture{doc-ext}[решение], link:models/models{doc-ext}[модель и макеты], link:docs/interfaces{doc-ext}[интерфейсы] и link:docs/verification{doc-ext}[проверку].
+Начните с требований, затем откройте решение, модель и макеты, интерфейсы и проверку.
 
 == Сборка
 
