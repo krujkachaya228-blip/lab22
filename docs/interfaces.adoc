@@ -11,10 +11,6 @@ ifdef::combined[]
 :target-models:
 endif::[]
 
-ifndef::combined[]
-link:../{home-link}[К началу комплекта] · link:requirements{doc-ext}[К спецификации]
-endif::[]
-
 [[skm-72]]
 == SKM-72. Смена этапа
 
