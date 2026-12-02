@@ -14,7 +14,7 @@
 lab22
 ├── README.adoc                - описание комплекта
 ├── index.adoc                 - общий документ для сборки DOCX
-├── docs/                      -исходные документы
+├── docs/                      - исходные документы
 │   ├── requirements.adoc      - спецификация требований
 │   ├── architecture.adoc      - архитектурное решение
 │   ├── interfaces.adoc        - интерфейсы
