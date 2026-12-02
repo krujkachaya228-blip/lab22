@@ -1,0 +1,55 @@
+name: Build HTML documentation
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to GitHub Pages
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Asciidoctor
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y asciidoctor
+      - name: Build HTML
+        run: |
+          mkdir -p build/site/docs build/site/models
+          asciidoctor --failure-level WARN -a doc-ext=.html -a home-link=index.html -o build/site/index.html README.adoc
+          asciidoctor --failure-level WARN -a doc-ext=.html -a home-link=index.html -D build/site/docs docs/*.adoc
+          asciidoctor --failure-level WARN -a doc-ext=.html -a home-link=index.html -D build/site/models models/models.adoc
+          cp models/*.png build/site/models/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: t22-testing-laboratory-html
+          path: build/site/
+          if-no-files-found: error
+      - name: Prepare Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/site/
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
