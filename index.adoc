@@ -1,0 +1,21 @@
+= T22. Испытательная лаборатория
+:lang: ru
+:toc:
+:toc-title: Содержание
+:sectnums:
+:combined:
+:imagesdir: models
+
+Практическая работа № 6 «Документация как код». Комплект описывает фиксацию этапов образца и отображение ожидаемого срока протокола.
+
+include::docs/requirements.adoc[leveloffset=+1]
+
+include::docs/architecture.adoc[leveloffset=+1]
+
+include::docs/interfaces.adoc[leveloffset=+1]
+
+include::models/models.adoc[leveloffset=+1]
+
+include::docs/verification.adoc[leveloffset=+1]
+
+Фильтр файлов
