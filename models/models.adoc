@@ -1,0 +1,26 @@
+= Модель и макеты
+:lang: ru
+:doc-ext: .adoc
+:home-link: README.adoc
+ifndef::combined[]
+:target-requirements: ../docs/requirements{doc-ext}
+endif::[]
+ifdef::combined[]
+:target-requirements:
+endif::[]
+
+[[state-model]]
+== Диаграмма из практики 3
+
+image::to-be.png[Диаграмма состояний образца]
+
+По практике 5 после получения недостающих данных образец возвращается во «В работе». В исходной схеме указан возврат в «Принят». Обозначение NFR-03 на схеме соответствует NFR-01 в этой работе.
+
+[[screen-mocks]]
+== Макеты из практики 4
+
+.Карта образца для сотрудника
+image::em-01.png[Карта образца]
+
+.Карта заявки для заказчика
+image::em-02.png[Карта заявки]
