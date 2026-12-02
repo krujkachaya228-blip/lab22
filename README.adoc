@@ -10,6 +10,7 @@
 
 [listing]
 ----
+
 lab22
 ├── README.adoc                - описание комплекта
 ├── index.adoc                 - общий документ для сборки DOCX
