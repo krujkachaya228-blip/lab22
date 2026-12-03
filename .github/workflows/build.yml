@@ -1,4 +1,4 @@
-name: Build AsciiDoc documentation
+name: Build HTML documentation
 
 on:
   push:
