@@ -16,6 +16,4 @@ include::docs/interfaces.adoc[leveloffset=+1]
 
 include::models/models.adoc[leveloffset=+1]
 
-include::docs/verification.adoc[leveloffset=+1]
-
 Фильтр файлов
